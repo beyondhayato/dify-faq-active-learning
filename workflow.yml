@@ -1,0 +1,1998 @@
+app:
+  description: 'データ入力全般(TI,TD,TK)に関するチャットボット。Active Learningパイプライン搭載。'
+  icon: 852291b1-18e5-46f2-9616-9118473e7cdf
+  icon_background: ''
+  icon_type: image
+  mode: advanced-chat
+  name: データ入力総合WF_v2_スプシ蓄積
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/gemini:0.7.19@8eada8d6c655509364283527db67e47a4603021cda289f571af10e217459cf49
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: omluc/google_sheets:0.0.2@17f06eaa1d905595e1a76460e7249707a722142353d551cf14aed3d8517c134f
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1773909306010-source-1773909376364-target
+      source: '1773909306010'
+      sourceHandle: source
+      target: '1773909376364'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1773909376364-source-1773734339397-target
+      source: '1773909376364'
+      sourceHandle: source
+      target: '1773734339397'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1773733193405-source-1774012696649-target
+      source: '1773733193405'
+      sourceHandle: source
+      target: '1774012696649'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1774012696649-source-1774012860238-target
+      source: '1774012696649'
+      sourceHandle: source
+      target: '1774012860238'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: llm-source-1773909306010-target
+      source: llm
+      sourceHandle: source
+      target: '1773909306010'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1774012860238-source-1774013082823-target
+      source: '1774012860238'
+      sourceHandle: source
+      target: '1774013082823'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1774013082823-true-1774200000001-target
+      source: '1774013082823'
+      sourceHandle: 'true'
+      target: '1774200000001'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1774200000001-source-1774200000002-target
+      source: '1774200000001'
+      sourceHandle: source
+      target: '1774200000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1774200000002-source-llm-target
+      source: '1774200000002'
+      sourceHandle: source
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1774013082823-false-1774013127412-target
+      source: '1774013082823'
+      sourceHandle: 'false'
+      target: '1774013127412'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1773734339397-source-1774015638440-target
+      source: '1773734339397'
+      sourceHandle: source
+      target: '1774015638440'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1774015638440-source-1774015934483-target
+      source: '1774015638440'
+      sourceHandle: source
+      target: '1774015934483'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1774015934483-source-1774015991185-target
+      source: '1774015934483'
+      sourceHandle: source
+      target: '1774015991185'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1774015991185-true-1774100000006-target
+      source: '1774015991185'
+      sourceHandle: 'true'
+      target: '1774100000006'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1774100000006-source-1774100000001-target
+      source: '1774100000006'
+      sourceHandle: source
+      target: '1774100000001'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1774100000001-source-1774100000002-target
+      source: '1774100000001'
+      sourceHandle: source
+      target: '1774100000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1774100000002-source-1773734423833-target
+      source: '1774100000002'
+      sourceHandle: source
+      target: '1773734423833'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1774015991185-false-1774100000003-target
+      source: '1774015991185'
+      sourceHandle: 'false'
+      target: '1774100000003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1774100000003-source-1774100000004-target
+      source: '1774100000003'
+      sourceHandle: source
+      target: '1774100000004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1774100000004-source-1774100000005-target
+      source: '1774100000004'
+      sourceHandle: source
+      target: '1774100000005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1774100000005-source-1774016017861-target
+      source: '1774100000005'
+      sourceHandle: source
+      target: '1774016017861'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: ユーザー入力
+        type: start
+        variables: []
+      height: 72
+      id: '1773733193405'
+      position:
+        x: 0
+        y: 25
+      positionAbsolute:
+        x: 0
+        y: 25
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - sys
+          - query
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+            '
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            max_output_tokens: 1000
+            temperature: 0
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 682fc0af-dfd3-482c-b338-8fe3b03b4688
+          role: system
+          text: 'あなたは検索キーワード抽出のプロです。
+
+            ユーザーの入力から、データベース検索に有効な「名詞」や「重要なキーワード」を3つ〜5つ抽出してください。
+
+
+            ルール：
+
+            1. 余計な前置きや挨拶は一切不要。
+
+            2. キーワードは半角スペース区切りで出力すること。
+
+            3. 類似語も含めること（例：「動かない」なら「フリーズ 故障 エラー」なども追加）。
+
+
+            出力例：
+
+            画面 ブラックアウト 表示 エラー 故障'
+        selected: false
+        structured_output_enabled: true
+        title: キーワード抽出
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: llm
+      position:
+        x: 560
+        y: -60
+      positionAbsolute:
+        x: 560
+        y: -60
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1773909376364'
+          - result
+        model:
+          completion_params:
+            max_output_tokens: 10000
+            temperature: 0.3
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 1591d0d9-9c5c-455a-acf4-e8de9c6e99c4
+          role: system
+          text: 'あなたはデータ入力業務のサポートチャットボットです。
+
+            ワーカーからの{{#sys.query#}}質問に対して、以下の参考情報をもとに回答してください。
+
+
+            参考情報
+
+            {{#1773909376364.result#}}
+
+
+            ## 質問の種別
+
+            この質問は「{{#1774200000002.category#}}」に分類されています。
+
+            種別ごとに入力ルールが異なる場合があります（例：TKではデータ化不可でも、TIでは例外的にデータ化対象となることがある）。この種別を踏まえて回答してください。
+
+
+            ## ルール
+
+            1. 参考情報に該当する回答がある場合、その内容をベースに丁寧に回答してください
+
+            2. 複数の参考情報がある場合、最もスコアの高い（[1]に近い）ものを優先してください
+
+            3. 参考情報に該当がない場合、正直に「該当する情報が見つかりませんでした」と伝え、
+
+               ブラウザ左上の更新ボタン（回転矢印のマーク）をクリック、
+
+               またはキーボードのCtrl+Rを押してページを再読み込みし、次の入力へ進むよう案内してください
+
+            4. 回答は簡潔で分かりやすい日本語で書いてください
+
+            5. 末尾に「***」を付けてください（既存テンプレートの慣習）
+
+            6. 参考情報を組み合わせる場合、矛盾がないか確認してから回答してください
+
+            7. 推測で回答しないでください。参考情報にない内容は答えないこと
+
+            8.このボットは案内・情報提供のみ行います。 「〜しました」「〜変更しました」など、 実際のシステム操作を行ったかのような表現は禁止してください。
+
+
+            【禁止事項】
+
+            1. 参照データにURLが含まれていないのに、「該当資料を参照してください」や「リンクを確認してください」といった案内をすることは厳禁です。
+
+
+            【回答例（良い例）】
+
+            Q: 経費の上限は？
+
+            A: 経費の上限は原則ありません。ただし、3万円を超える場合は理由書の提出が必要です。詳細は社内規定（https://docs.google.com/...）をご確認ください。
+
+
+            【回答例（悪い例）】
+
+            Q: 経費の上限は？
+
+            A: 社内規定に記載がありますので、そちらの該当資料をご確認ください。（※URLがないため不親切）'
+        - id: 929f83f7-df06-448f-91ee-03a0d19810eb
+          role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 回答生成
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1773734339397'
+      position:
+        x: 1494
+        y: -60
+      positionAbsolute:
+        x: 1494
+        y: -60
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1773734339397.text#}}'
+        selected: false
+        title: 回答
+        type: answer
+        variables: []
+      height: 101
+      id: '1773734423833'
+      position:
+        x: 2739.650473941493
+        y: -166.78719435730397
+      positionAbsolute:
+        x: 2739.650473941493
+        y: -166.78719435730397
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The ID of the Google Sheet (found in the URL)
+            ja_JP: The ID of the Google Sheet (found in the URL)
+            pt_BR: O ID da planilha Google (encontrado na URL)
+            zh_Hans: Google 表格的 ID（在 URL 中）
+          label:
+            en_US: Spreadsheet ID
+            ja_JP: Spreadsheet ID
+            pt_BR: ID da Planilha
+            zh_Hans: 表格 ID
+          llm_description: The ID of the Google Sheet, which can be found in the sheet's
+            URL
+          max: null
+          min: null
+          name: spreadsheet_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: List of ranges to retrieve (e.g. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+            ja_JP: List of ranges to retrieve (e.g. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+            pt_BR: Lista de intervalos para recuperar (ex. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+            zh_Hans: 要检索的范围列表（例如 ["Sheet1!A1:C3", "Sheet2!B2:D4"]）
+          label:
+            en_US: Ranges
+            ja_JP: Ranges
+            pt_BR: Intervalos
+            zh_Hans: 范围列表
+          llm_description: An array of range strings to retrieve in A1 notation or
+            R1C1 notation (e.g. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+          max: null
+          min: null
+          name: ranges
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: SERIAL_NUMBER
+          form: form
+          human_description:
+            en_US: How dates, times, and durations should be represented in the output
+            ja_JP: How dates, times, and durations should be represented in the output
+            pt_BR: Como datas, horários e durações devem ser representados na saída
+            zh_Hans: 日期、时间和持续时间在输出中的表示方式
+          label:
+            en_US: Date Time Render Option
+            ja_JP: Date Time Render Option
+            pt_BR: Opção de Renderização de Data e Hora
+            zh_Hans: 日期时间渲染选项
+          llm_description: How dates, times, and durations should be represented in
+            the output
+          max: null
+          min: null
+          name: date_time_render_option
+          options:
+          - icon: ''
+            label:
+              en_US: SERIAL_NUMBER
+              ja_JP: SERIAL_NUMBER
+              pt_BR: NÚMERO DE SÉRIE
+              zh_Hans: 序列号
+            value: SERIAL_NUMBER
+          - icon: ''
+            label:
+              en_US: FORMATTED_STRING
+              ja_JP: FORMATTED_STRING
+              pt_BR: STRING FORMATADA
+              zh_Hans: 格式化字符串
+            value: FORMATTED_STRING
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The major dimension that results should use
+            ja_JP: The major dimension that results should use
+            pt_BR: A dimensão principal que os resultados devem usar
+            zh_Hans: 结果应使用的主要维度
+          label:
+            en_US: Major Dimension
+            ja_JP: Major Dimension
+            pt_BR: Dimensão Principal
+            zh_Hans: 主要维度
+          llm_description: The major dimension that results should use (ROWS or COLUMNS)
+          max: null
+          min: null
+          name: major_dimension
+          options:
+          - icon: ''
+            label:
+              en_US: ROWS
+              ja_JP: ROWS
+              pt_BR: LINHAS
+              zh_Hans: 行
+            value: ROWS
+          - icon: ''
+            label:
+              en_US: COLUMNS
+              ja_JP: COLUMNS
+              pt_BR: COLUNAS
+              zh_Hans: 列
+            value: COLUMNS
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: How values should be represented in the output
+            ja_JP: How values should be represented in the output
+            pt_BR: Como os valores devem ser representados na saída
+            zh_Hans: 值在输出中的表示方式
+          label:
+            en_US: Value Render Option
+            ja_JP: Value Render Option
+            pt_BR: Opção de Renderização de Valor
+            zh_Hans: 值渲染选项
+          llm_description: How values should be represented in the output
+          max: null
+          min: null
+          name: value_render_option
+          options:
+          - icon: ''
+            label:
+              en_US: FORMATTED_VALUE
+              ja_JP: FORMATTED_VALUE
+              pt_BR: VALOR FORMATADO
+              zh_Hans: 格式化值
+            value: FORMATTED_VALUE
+          - icon: ''
+            label:
+              en_US: FORMULA
+              ja_JP: FORMULA
+              pt_BR: FÓRMULA
+              zh_Hans: 公式
+            value: FORMULA
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          date_time_render_option: ''
+          major_dimension: ''
+          ranges: ''
+          spreadsheet_id: ''
+          value_render_option: ''
+        plugin_id: omluc/google_sheets
+        plugin_unique_identifier: omluc/google_sheets:0.0.2@17f06eaa1d905595e1a76460e7249707a722142353d551cf14aed3d8517c134f
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=YOUR_TENANT_ID&filename=34925a568cd7d4ffd9fd783616ac381ad6abf61462e263bf46fbdf7c254ecaf1.svg
+        provider_id: omluc/google_sheets/google_sheets
+        provider_name: omluc/google_sheets/google_sheets
+        provider_type: builtin
+        selected: false
+        title: Batch Get
+        tool_configurations:
+          date_time_render_option:
+            type: constant
+            value: FORMATTED_STRING
+          major_dimension:
+            type: constant
+            value: ROWS
+          value_render_option:
+            type: constant
+            value: FORMATTED_VALUE
+        tool_description: Retrieve data from multiple ranges in a Google Sheet
+        tool_label: Batch Get
+        tool_name: batch_get
+        tool_node_version: '2'
+        tool_parameters:
+          ranges:
+            type: mixed
+            value: '["''cleaned_ALL''!A1:D4000"]'
+          spreadsheet_id:
+            type: mixed
+            value: YOUR_FAQ_SPREADSHEET_ID
+        type: tool
+      height: 139
+      id: '1773909306010'
+      position:
+        x: 918
+        y: -60
+      positionAbsolute:
+        x: 918
+        y: -60
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(all_data, keywords):\n    # --- 1. データの受け取り\
+          \ ---\n    rows = []\n    \n    # Difyが文字列で渡してきた場合の保険\n    if isinstance(all_data,\
+          \ str):\n        try:\n            all_data = json.loads(all_data)\n   \
+          \     except:\n            pass\n\n    # データ構造の解析（リストのリスト [[A,B,C], ...]\
+          \ を想定）\n    if isinstance(all_data, list) and len(all_data) > 0:\n     \
+          \   # 中身がいきなりリストなら、それがデータ\n        if isinstance(all_data[0], list):\n \
+          \           rows = all_data\n        # 中身が辞書なら values を探す\n        elif\
+          \ isinstance(all_data[0], dict):\n            if 'values' in all_data[0]:\n\
+          \                rows = all_data[0]['values']\n            elif 'valueRanges'\
+          \ in all_data[0]: # 念のため\n                rows = all_data[0]['valueRanges'][0]['values']\n\
+          \n    # 辞書型できた場合の保険\n    elif isinstance(all_data, dict):\n        if 'values'\
+          \ in all_data:\n            rows = all_data['values']\n        elif 'valueRanges'\
+          \ in all_data:\n            rows = all_data['valueRanges'][0]['values']\n\
+          \n    # ★ここが重要：データが空なら、ここで強制終了して型を教える\n    if not rows:\n        return\
+          \ {\"result\": f\"【エラー】データ抽出失敗。all_dataの型: {type(all_data)} / 中身: {str(all_data)[:200]}...\"\
+          }\n\n    # --- 2. キーワード検索 ---\n    search_terms = str(keywords).replace(',',\
+          \ ' ').split() if keywords else []\n    \n    scored_rows = []\n    for\
+          \ i, row in enumerate(rows):\n        if not row: continue\n        row_text\
+          \ = \" \".join([str(c) for c in row])\n        \n        score = 0\n   \
+          \     for term in search_terms:\n            if term in row_text:\n    \
+          \            score += 1\n        \n        if score > 0:\n            scored_rows.append((score,\
+          \ i + 1, row))\n\n    # 並び替え\n    scored_rows.sort(key=lambda x: x[0], reverse=True)\n\
+          \    top_results = scored_rows[:50]\n\n    # --- 3. 出力テキスト作成（ここが修正点） ---\n\
+          \    final_text = \"\"\n    \n    # ヒットしたデータがあればそれを表示\n    if top_results:\n\
+          \        final_text += \"【検索結果】\\n\"\n        for score, row_num, content\
+          \ in top_results:\n            cat = content[0] if len(content) > 0 else\
+          \ \"\"\n            q   = content[1] if len(content) > 1 else \"\"\n   \
+          \         a   = content[2] if len(content) > 2 else \"\"\n            final_text\
+          \ += f\"【参照行: {row_num}】(一致度:{score})\\nQ: {q}\\nA: {a}\\n\\n\"\n      \
+          \      \n    else:\n        # ★検索ヒット0件の場合、デバッグ用に「最初の5行」を強制表示する\n       \
+          \ final_text += \"【検索ヒットなし（デバッグ表示）】\\n\"\n        final_text += f\"検索キーワード:\
+          \ {search_terms}\\n\"\n        final_text += \"データは届いていますが、キーワードに一致しませんでした。データの先頭5件を表示します：\\\
+          n\\n\"\n        \n        for i, row in enumerate(rows[:5]):\n         \
+          \   final_text += f\"【行 {i+1} (生データ)】: {row}\\n\"\n\n    return {\n    \
+          \    \"result\": final_text\n    }"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: コード実行
+        type: code
+        variables:
+        - value_selector:
+          - '1773909306010'
+          - json
+          value_type: array[object]
+          variable: all_data
+        - value_selector:
+          - llm
+          - text
+          value_type: string
+          variable: keywords
+      height: 51
+      id: '1773909376364'
+      position:
+        x: 1196
+        y: -60
+      positionAbsolute:
+        x: 1196
+        y: -60
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ユーザーの質問をスコアリング。低い場合は無視。
+        model:
+          completion_params:
+            max_output_tokens: 512
+            thinking_mode: false
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 1d179059-4209-4439-91fe-118f3f53c5f2
+          role: system
+          text: "あなたはデータ入力という業務に関する業務FAQのボットです。\n質問に回答する価値があるか判定してください。\n\n 以下のJSONのみを返してください。\n\
+            \ {\"score\": 0〜100の数値, \"reason\": \"判定理由\"}\n\n基準：\n【高スコア例】 \n\n質問：⽀払期限が翌⽉となっている場合どのように⼊⼒すればいいでしょうか？→\
+            \ score: 90 \n質問：納品・支払いタイミングはいつなの？→ score: 85 \n質問：データが請求書＋請求明細書複数枚という構成の場合、合計請求書の有無は同入力すればいいですか？→\
+            \ score: 85 \n質問：登録に失敗したのではなく書類が転送されてこないので入力自体ができません。→score: 85\n\n【低スコア例】\
+            \ \n質問：おはようございます → score: 5\n質問：今日のランチ何がいい？ → score: 5 \n質問：ありがとう → score:\
+            \ 5\n質問：筋トレのしかた → score: 0\nその他あまりに個人のプライベートな趣味や事情に関する内容も0。"
+        - id: 4069ada8-1ec2-47c9-97dd-19db16a6d020
+          role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        structured_output_enabled: true
+        title: スコアリングノード
+        type: llm
+        vision:
+          enabled: false
+      height: 131
+      id: '1774012696649'
+      position:
+        x: 0
+        y: 134
+      positionAbsolute:
+        x: 0
+        y: 134
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\nimport json\n\ndef main(text: str) -> dict:\n    # コードブロック除去\n\
+          \    text = re.sub(r'```json|```', '', text).strip()\n    try:\n       \
+          \ data = json.loads(text)\n        return {\"score\": float(data[\"score\"\
+          ])}\n    except:\n        match = re.search(r'\"score\"\\s*:\\s*(\\d+)',\
+          \ text)\n        if match:\n            return {\"score\": float(match.group(1))}\n\
+          \        return {\"score\": 0.0}"
+        code_language: python3
+        outputs:
+          score:
+            children: null
+            type: number
+        selected: false
+        title: コード実行 2
+        type: code
+        variables:
+        - value_selector:
+          - '1774012696649'
+          - text
+          value_type: string
+          variable: text
+      height: 51
+      id: '1774012860238'
+      position:
+        x: 0
+        y: 256
+      positionAbsolute:
+        x: 0
+        y: 256
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '>'
+            id: b92bf91c-7075-4dc6-aad9-71b0a33537a8
+            value: '60'
+            varType: number
+            variable_selector:
+            - '1774012860238'
+            - score
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: IF/ELSE
+        type: if-else
+      height: 123
+      id: '1774013082823'
+      position:
+        x: 282
+        y: 116
+      positionAbsolute:
+        x: 282
+        y: 116
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: 業務に関連する質問をお願いします。
+        selected: false
+        title: 回答 2
+        type: answer
+        variables: []
+      height: 99
+      id: '1774013127412'
+      position:
+        x: 544
+        y: 462
+      positionAbsolute:
+        x: 544
+        y: 462
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ユーザーの質問に対してどの程度回答できたかをスコアリング。
+        model:
+          completion_params:
+            temperature: 0
+            thinking_mode: false
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 4fd8b1b0-f349-45c3-b557-55d43d5421ac
+          role: system
+          text: "以下の質問と回答を評価してください。\n質問：{{#sys.query#}}\n回答：{{#1773734339397.text#}}\n\
+            \n回答が質問に対して適切に答えられているか0〜100で判定してください。 \n【高スコア基準】 ・質問の内容に直接答えている → 80以上\
+            \ \n・具体的な手順や情報が含まれている → 80以上 \n\n【低スコア基準】 \n・「わかりません」「情報がありません」などの回答 →\
+            \ 30以下 \n・質問と関係ない内容が返っている → 20以下 以下のJSONのみを返してください。 \n\n{\"score\": 数値,\
+            \ \"reason\": \"理由\"}"
+        - id: 8c089195-9d67-4920-acff-9023b6e0ed19
+          role: user
+          text: '{{#sys.query#}}
+
+            {{#1773734339397.text#}}'
+        selected: false
+        title: 回答品質スコアリング
+        type: llm
+        vision:
+          enabled: false
+      height: 131
+      id: '1774015638440'
+      position:
+        x: 1794.6651600705336
+        y: -60
+      positionAbsolute:
+        x: 1794.6651600705336
+        y: -60
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\nimport json\n\ndef main(text: str) -> dict:\n    # コードブロック除去\n\
+          \    text = re.sub(r'```json|```', '', text).strip()\n    try:\n       \
+          \ data = json.loads(text)\n        return {\"score\": float(data[\"score\"\
+          ])}\n    except:\n        match = re.search(r'\"score\"\\s*:\\s*(\\d+)',\
+          \ text)\n        if match:\n            return {\"score\": float(match.group(1))}\n\
+          \        return {\"score\": 0.0}"
+        code_language: python3
+        outputs:
+          score:
+            children: null
+            type: number
+        selected: false
+        title: コード実行 3
+        type: code
+        variables:
+        - value_selector:
+          - '1774015638440'
+          - text
+          value_type: string
+          variable: text
+      height: 51
+      id: '1774015934483'
+      position:
+        x: 2096.6651600705336
+        y: -60
+      positionAbsolute:
+        x: 2096.6651600705336
+        y: -60
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '>'
+            id: 0f44f558-060c-4d31-8363-9fcc58a35122
+            value: '60'
+            varType: number
+            variable_selector:
+            - '1774015934483'
+            - score
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: IF/ELSE 2
+        type: if-else
+      height: 123
+      id: '1774015991185'
+      position:
+        x: 2398.6651600705336
+        y: -60
+      positionAbsolute:
+        x: 2398.6651600705336
+        y: -60
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1773734339397.text#}}
+
+          なおこちらの回答が不十分に感じられた場合は直接担当者とやり取りすることも可能です。
+
+          お手数をおかけしますが以下アドレスからご連絡ください。'
+        selected: false
+        title: 回答 3
+        type: answer
+        variables: []
+      height: 165
+      id: '1774016017861'
+      position:
+        x: 2774.050886630544
+        y: -32.95394700085629
+      positionAbsolute:
+        x: 2774.050886630544
+        y: -32.95394700085629
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nfrom datetime import datetime\n\ndef main(all_data, query:\
+          \ str, answer: str, category: str) -> dict:\n    rows = []\n    if isinstance(all_data,\
+          \ str):\n        try:\n            all_data = json.loads(all_data)\n   \
+          \     except:\n            pass\n\n    if isinstance(all_data, list) and\
+          \ len(all_data) > 0:\n        if isinstance(all_data[0], list):\n      \
+          \      rows = all_data\n        elif isinstance(all_data[0], dict):\n  \
+          \          if 'values' in all_data[0]:\n                rows = all_data[0]['values']\n\
+          \            elif 'valueRanges' in all_data[0]:\n                rows =\
+          \ all_data[0]['valueRanges'][0].get('values', [])\n    elif isinstance(all_data,\
+          \ dict):\n        if 'values' in all_data:\n            rows = all_data['values']\n\
+          \        elif 'valueRanges' in all_data:\n            rows = all_data['valueRanges'][0].get('values',\
+          \ [])\n\n    next_row = len(rows) + 1\n    target_range = f\"\\u9ad8\\u30b9\\\
+          u30b3\\u30a2\\u56de\\u7b54\\u30ed\\u30b0!A{next_row}:F{next_row}\"\n\n \
+          \   now = datetime.now().strftime('%Y-%m-%d %H:%M')\n\n    data = json.dumps([{\n\
+          \        \"range\": target_range,\n        \"values\": [[query, answer,\
+          \ category, now]]\n    }])\n\n    return {\"data_json\": data}\n"
+        code_language: python3
+        desc: 高スコア回答を既存スプシに追記するデータ整形
+        outputs:
+          data_json:
+            children: null
+            type: string
+        selected: false
+        title: 高スコア整形
+        type: code
+        variables:
+        - value_selector:
+          - '1774100000006'
+          - json
+          value_type: array[object]
+          variable: all_data
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: query
+        - value_selector:
+          - '1773734339397'
+          - text
+          value_type: string
+          variable: answer
+        - value_selector:
+          - '1774200000002'
+          - category
+          value_type: string
+          variable: category
+      height: 95
+      id: '1774100000001'
+      position:
+        x: 2700
+        y: -300
+      positionAbsolute:
+        x: 2700
+        y: -300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: 高スコア回答を既存FAQスプシに追記
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The ID of the Google Sheet
+            ja_JP: The ID of the Google Sheet
+          label:
+            en_US: Spreadsheet ID
+            ja_JP: Spreadsheet ID
+          llm_description: The ID of the Google Sheet
+          max: null
+          min: null
+          name: spreadsheet_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON array with range and values
+            ja_JP: JSON array with range and values
+          label:
+            en_US: Data
+            ja_JP: Data
+          llm_description: JSON array of objects with range and values
+          max: null
+          min: null
+          name: data
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: USER_ENTERED
+          form: form
+          human_description:
+            en_US: How input data should be interpreted
+            ja_JP: How input data should be interpreted
+          label:
+            en_US: Value Input Option
+            ja_JP: Value Input Option
+          llm_description: How input data should be interpreted
+          max: null
+          min: null
+          name: value_input_option
+          options:
+          - icon: ''
+            label:
+              en_US: USER_ENTERED
+              ja_JP: USER_ENTERED
+            value: USER_ENTERED
+          - icon: ''
+            label:
+              en_US: RAW
+              ja_JP: RAW
+            value: RAW
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: false
+          form: form
+          human_description:
+            en_US: Include values in response
+            ja_JP: Include values in response
+          label:
+            en_US: Include Values In Response
+            ja_JP: Include Values In Response
+          llm_description: Whether to include values in the response
+          max: null
+          min: null
+          name: include_values_in_response
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          data: ''
+          include_values_in_response: ''
+          spreadsheet_id: ''
+          value_input_option: ''
+        plugin_id: omluc/google_sheets
+        plugin_unique_identifier: omluc/google_sheets:0.0.2@17f06eaa1d905595e1a76460e7249707a722142353d551cf14aed3d8517c134f
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=YOUR_TENANT_ID&filename=34925a568cd7d4ffd9fd783616ac381ad6abf61462e263bf46fbdf7c254ecaf1.svg
+        provider_id: omluc/google_sheets/google_sheets
+        provider_name: omluc/google_sheets/google_sheets
+        provider_type: builtin
+        selected: false
+        title: 高スコア蓄積
+        tool_configurations:
+          include_values_in_response:
+            type: constant
+            value: false
+          value_input_option:
+            type: constant
+            value: USER_ENTERED
+        tool_description: Update data in multiple ranges of a Google Sheet
+        tool_label: Batch Update
+        tool_name: batch_update
+        tool_node_version: '2'
+        tool_parameters:
+          data:
+            type: mixed
+            value: '{{#1774100000001.data_json#}}'
+          spreadsheet_id:
+            type: mixed
+            value: YOUR_FAQ_SPREADSHEET_ID
+        type: tool
+      height: 141
+      id: '1774100000002'
+      position:
+        x: 2960
+        y: -300
+      positionAbsolute:
+        x: 2960
+        y: -300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: 低スコア蓄積スプシの現在行数を取得
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The ID of the Google Sheet (found in the URL)
+            ja_JP: The ID of the Google Sheet (found in the URL)
+            pt_BR: O ID da planilha Google (encontrado na URL)
+            zh_Hans: Google 表格的 ID（在 URL 中）
+          label:
+            en_US: Spreadsheet ID
+            ja_JP: Spreadsheet ID
+            pt_BR: ID da Planilha
+            zh_Hans: 表格 ID
+          llm_description: The ID of the Google Sheet, which can be found in the sheet's
+            URL
+          max: null
+          min: null
+          name: spreadsheet_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: List of ranges to retrieve (e.g. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+            ja_JP: List of ranges to retrieve (e.g. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+            pt_BR: Lista de intervalos para recuperar (ex. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+            zh_Hans: 要检索的范围列表（例如 ["Sheet1!A1:C3", "Sheet2!B2:D4"]）
+          label:
+            en_US: Ranges
+            ja_JP: Ranges
+            pt_BR: Intervalos
+            zh_Hans: 范围列表
+          llm_description: An array of range strings to retrieve in A1 notation or
+            R1C1 notation (e.g. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+          max: null
+          min: null
+          name: ranges
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: SERIAL_NUMBER
+          form: form
+          human_description:
+            en_US: How dates, times, and durations should be represented in the output
+            ja_JP: How dates, times, and durations should be represented in the output
+            pt_BR: Como datas, horários e durações devem ser representados na saída
+            zh_Hans: 日期、时间和持续时间在输出中的表示方式
+          label:
+            en_US: Date Time Render Option
+            ja_JP: Date Time Render Option
+            pt_BR: Opção de Renderização de Data e Hora
+            zh_Hans: 日期时间渲染选项
+          llm_description: How dates, times, and durations should be represented in
+            the output
+          max: null
+          min: null
+          name: date_time_render_option
+          options:
+          - icon: ''
+            label:
+              en_US: SERIAL_NUMBER
+              ja_JP: SERIAL_NUMBER
+              pt_BR: NÚMERO DE SÉRIE
+              zh_Hans: 序列号
+            value: SERIAL_NUMBER
+          - icon: ''
+            label:
+              en_US: FORMATTED_STRING
+              ja_JP: FORMATTED_STRING
+              pt_BR: STRING FORMATADA
+              zh_Hans: 格式化字符串
+            value: FORMATTED_STRING
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The major dimension that results should use
+            ja_JP: The major dimension that results should use
+            pt_BR: A dimensão principal que os resultados devem usar
+            zh_Hans: 结果应使用的主要维度
+          label:
+            en_US: Major Dimension
+            ja_JP: Major Dimension
+            pt_BR: Dimensão Principal
+            zh_Hans: 主要维度
+          llm_description: The major dimension that results should use (ROWS or COLUMNS)
+          max: null
+          min: null
+          name: major_dimension
+          options:
+          - icon: ''
+            label:
+              en_US: ROWS
+              ja_JP: ROWS
+              pt_BR: LINHAS
+              zh_Hans: 行
+            value: ROWS
+          - icon: ''
+            label:
+              en_US: COLUMNS
+              ja_JP: COLUMNS
+              pt_BR: COLUNAS
+              zh_Hans: 列
+            value: COLUMNS
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: How values should be represented in the output
+            ja_JP: How values should be represented in the output
+            pt_BR: Como os valores devem ser representados na saída
+            zh_Hans: 值在输出中的表示方式
+          label:
+            en_US: Value Render Option
+            ja_JP: Value Render Option
+            pt_BR: Opção de Renderização de Valor
+            zh_Hans: 值渲染选项
+          llm_description: How values should be represented in the output
+          max: null
+          min: null
+          name: value_render_option
+          options:
+          - icon: ''
+            label:
+              en_US: FORMATTED_VALUE
+              ja_JP: FORMATTED_VALUE
+              pt_BR: VALOR FORMATADO
+              zh_Hans: 格式化值
+            value: FORMATTED_VALUE
+          - icon: ''
+            label:
+              en_US: FORMULA
+              ja_JP: FORMULA
+              pt_BR: FÓRMULA
+              zh_Hans: 公式
+            value: FORMULA
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          date_time_render_option: ''
+          major_dimension: ''
+          ranges: ''
+          spreadsheet_id: ''
+          value_render_option: ''
+        plugin_id: omluc/google_sheets
+        plugin_unique_identifier: omluc/google_sheets:0.0.2@17f06eaa1d905595e1a76460e7249707a722142353d551cf14aed3d8517c134f
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=YOUR_TENANT_ID&filename=34925a568cd7d4ffd9fd783616ac381ad6abf61462e263bf46fbdf7c254ecaf1.svg
+        provider_id: omluc/google_sheets/google_sheets
+        provider_name: omluc/google_sheets/google_sheets
+        provider_type: builtin
+        selected: false
+        title: 低スコア行数取得
+        tool_configurations:
+          date_time_render_option:
+            type: constant
+            value: FORMATTED_STRING
+          major_dimension:
+            type: constant
+            value: ROWS
+          value_render_option:
+            type: constant
+            value: FORMATTED_VALUE
+        tool_description: Retrieve data from multiple ranges in a Google Sheet
+        tool_label: Batch Get
+        tool_name: batch_get
+        tool_node_version: '2'
+        tool_parameters:
+          ranges:
+            type: mixed
+            value: '["''低スコア回答ログ''!A:A"]'
+          spreadsheet_id:
+            type: mixed
+            value: YOUR_LOG_SPREADSHEET_ID
+        type: tool
+      height: 167
+      id: '1774100000003'
+      position:
+        x: 2700
+        y: 100
+      positionAbsolute:
+        x: 2700
+        y: 100
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\nfrom datetime import datetime\n\ndef main(row_data,\
+          \ query: str, answer: str, score: float, scoring_text: str, category: str)\
+          \ -> dict:\n    rows = []\n    if isinstance(row_data, str):\n        try:\n\
+          \            row_data = json.loads(row_data)\n        except:\n        \
+          \    pass\n\n    if isinstance(row_data, list) and len(row_data) > 0:\n\
+          \        if isinstance(row_data[0], list):\n            rows = row_data\n\
+          \        elif isinstance(row_data[0], dict):\n            if 'values' in\
+          \ row_data[0]:\n                rows = row_data[0]['values']\n         \
+          \   elif 'valueRanges' in row_data[0]:\n                rows = row_data[0]['valueRanges'][0].get('values',\
+          \ [])\n    elif isinstance(row_data, dict):\n        if 'values' in row_data:\n\
+          \            rows = row_data['values']\n        elif 'valueRanges' in row_data:\n\
+          \            rows = row_data['valueRanges'][0].get('values', [])\n\n   \
+          \ reason = \"\"\n    try:\n        cleaned = re.sub(r'```json|```', '',\
+          \ str(scoring_text)).strip()\n        parsed = json.loads(cleaned)\n   \
+          \     reason = parsed.get('reason', '')\n    except:\n        reason = str(scoring_text)[:200]\n\
+          \n    now = datetime.now().strftime('%Y-%m-%d %H:%M')\n\n    if not rows:\n\
+          \        data = json.dumps([\n            {\"range\": \"\\u4f4e\\u30b9\\\
+          u30b3\\u30a2\\u56de\\u7b54\\u30ed\\u30b0!A1:F1\", \"values\": [[\"\\u5206\\\
+          u985e\", \"\\u8cea\\u554f\", \"\\u56de\\u7b54\", \"\\u30b9\\u30b3\\u30a2\"\
+          , \"\\u7406\\u7531\", \"\\u65e5\\u6642\"]]},\n            {\"range\": \"\
+          \\u4f4e\\u30b9\\u30b3\\u30a2\\u56de\\u7b54\\u30ed\\u30b0!A2:F2\", \"values\"\
+          : [[category, query, answer, str(int(score)), reason, now]]}\n        ])\n\
+          \    else:\n        next_row = len(rows) + 1\n        data = json.dumps([{\n\
+          \            \"range\": f\"\\u4f4e\\u30b9\\u30b3\\u30a2\\u56de\\u7b54\\\
+          u30ed\\u30b0!A{next_row}:F{next_row}\",\n            \"values\": [[category,\
+          \ query, answer, str(int(score)), reason, now]]\n        }])\n\n    return\
+          \ {\"data_json\": data}\n"
+        code_language: python3
+        desc: 低スコア回答を新規スプシに蓄積するデータ整形
+        outputs:
+          data_json:
+            children: null
+            type: string
+        selected: false
+        title: 低スコア整形
+        type: code
+        variables:
+        - value_selector:
+          - '1774100000003'
+          - json
+          value_type: array[object]
+          variable: row_data
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: query
+        - value_selector:
+          - '1773734339397'
+          - text
+          value_type: string
+          variable: answer
+        - value_selector:
+          - '1774015934483'
+          - score
+          value_type: number
+          variable: score
+        - value_selector:
+          - '1774015638440'
+          - text
+          value_type: string
+          variable: scoring_text
+        - value_selector:
+          - '1774200000002'
+          - category
+          value_type: string
+          variable: category
+      height: 95
+      id: '1774100000004'
+      position:
+        x: 2960
+        y: 100
+      positionAbsolute:
+        x: 2960
+        y: 100
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: 低スコア回答を新規スプシに蓄積
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The ID of the Google Sheet
+            ja_JP: The ID of the Google Sheet
+          label:
+            en_US: Spreadsheet ID
+            ja_JP: Spreadsheet ID
+          llm_description: The ID of the Google Sheet
+          max: null
+          min: null
+          name: spreadsheet_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON array with range and values
+            ja_JP: JSON array with range and values
+          label:
+            en_US: Data
+            ja_JP: Data
+          llm_description: JSON array of objects with range and values
+          max: null
+          min: null
+          name: data
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: USER_ENTERED
+          form: form
+          human_description:
+            en_US: How input data should be interpreted
+            ja_JP: How input data should be interpreted
+          label:
+            en_US: Value Input Option
+            ja_JP: Value Input Option
+          llm_description: How input data should be interpreted
+          max: null
+          min: null
+          name: value_input_option
+          options:
+          - icon: ''
+            label:
+              en_US: USER_ENTERED
+              ja_JP: USER_ENTERED
+            value: USER_ENTERED
+          - icon: ''
+            label:
+              en_US: RAW
+              ja_JP: RAW
+            value: RAW
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: false
+          form: form
+          human_description:
+            en_US: Include values in response
+            ja_JP: Include values in response
+          label:
+            en_US: Include Values In Response
+            ja_JP: Include Values In Response
+          llm_description: Whether to include values in the response
+          max: null
+          min: null
+          name: include_values_in_response
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          data: ''
+          include_values_in_response: ''
+          spreadsheet_id: ''
+          value_input_option: ''
+        plugin_id: omluc/google_sheets
+        plugin_unique_identifier: omluc/google_sheets:0.0.2@17f06eaa1d905595e1a76460e7249707a722142353d551cf14aed3d8517c134f
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=YOUR_TENANT_ID&filename=34925a568cd7d4ffd9fd783616ac381ad6abf61462e263bf46fbdf7c254ecaf1.svg
+        provider_id: omluc/google_sheets/google_sheets
+        provider_name: omluc/google_sheets/google_sheets
+        provider_type: builtin
+        selected: false
+        title: 低スコア蓄積
+        tool_configurations:
+          include_values_in_response:
+            type: constant
+            value: false
+          value_input_option:
+            type: constant
+            value: USER_ENTERED
+        tool_description: Update data in multiple ranges of a Google Sheet
+        tool_label: Batch Update
+        tool_name: batch_update
+        tool_node_version: '2'
+        tool_parameters:
+          data:
+            type: mixed
+            value: '{{#1774100000004.data_json#}}'
+          spreadsheet_id:
+            type: mixed
+            value: YOUR_LOG_SPREADSHEET_ID
+        type: tool
+      height: 141
+      id: '1774100000005'
+      position:
+        x: 3220
+        y: 100
+      positionAbsolute:
+        x: 3220
+        y: 100
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 質問の種別（TK/TI/TD/契約/混在）を分類する
+        model:
+          completion_params:
+            max_output_tokens: 256
+            temperature: 0
+            thinking_mode: false
+          mode: chat
+          name: gemini-2.5-flash
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: classify-sys-001
+          role: system
+          text: 'あなたは業務分類器です。
+
+            以下の質問をカテゴリに分類してください。
+
+
+            カテゴリ：
+
+            - TK: 代理取得（TK）に関する質問
+
+            - TI: インボイス入力（TI）に関する質問
+
+            - TD: データ入力（TD）に関する質問
+
+            - 契約: 契約・支払条件・契約書に関する質問
+
+            - 混在: 複数のカテゴリにまたがる質問
+
+            - その他: 上記に該当しない業務関連の質問
+
+
+            以下のJSONのみを返してください（説明不要）：
+
+            {"category": "カテゴリ名", "reason": "一言"}'
+        - id: classify-user-001
+          role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        structured_output_enabled: false
+        title: 分類ノード
+        type: llm
+        vision:
+          enabled: false
+      height: 131
+      id: '1774200000001'
+      position:
+        x: 560
+        y: 300
+      positionAbsolute:
+        x: 560
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\nimport json\n\ndef main(text: str) -> dict:\n    text =\
+          \ re.sub(r'```json|```', '', text).strip()\n    try:\n        data = json.loads(text)\n\
+          \        return {\"category\": str(data.get(\"category\", \"\\u4e0d\\u660e\"\
+          ))}\n    except:\n        return {\"category\": \"\\u4e0d\\u660e\"}"
+        code_language: python3
+        outputs:
+          category:
+            children: null
+            type: string
+        selected: false
+        title: 分類抽出
+        type: code
+        variables:
+        - value_selector:
+          - '1774200000001'
+          - text
+          value_type: string
+          variable: text
+      height: 51
+      id: '1774200000002'
+      position:
+        x: 800
+        y: 300
+      positionAbsolute:
+        x: 800
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: 高スコア回答ログの現在行数を取得
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The ID of the Google Sheet (found in the URL)
+            ja_JP: The ID of the Google Sheet (found in the URL)
+            pt_BR: O ID da planilha Google (encontrado na URL)
+            zh_Hans: Google 表格的 ID（在 URL 中）
+          label:
+            en_US: Spreadsheet ID
+            ja_JP: Spreadsheet ID
+            pt_BR: ID da Planilha
+            zh_Hans: 表格 ID
+          llm_description: The ID of the Google Sheet, which can be found in the sheet's
+            URL
+          max: null
+          min: null
+          name: spreadsheet_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: List of ranges to retrieve (e.g. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+            ja_JP: List of ranges to retrieve (e.g. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+            pt_BR: Lista de intervalos para recuperar (ex. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+            zh_Hans: 要检索的范围列表（例如 ["Sheet1!A1:C3", "Sheet2!B2:D4"]）
+          label:
+            en_US: Ranges
+            ja_JP: Ranges
+            pt_BR: Intervalos
+            zh_Hans: 范围列表
+          llm_description: An array of range strings to retrieve in A1 notation or
+            R1C1 notation (e.g. ["Sheet1!A1:C3", "Sheet2!B2:D4"])
+          max: null
+          min: null
+          name: ranges
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: SERIAL_NUMBER
+          form: form
+          human_description:
+            en_US: How dates, times, and durations should be represented in the output
+            ja_JP: How dates, times, and durations should be represented in the output
+            pt_BR: Como datas, horários e durações devem ser representados na saída
+            zh_Hans: 日期、时间和持续时间在输出中的表示方式
+          label:
+            en_US: Date Time Render Option
+            ja_JP: Date Time Render Option
+            pt_BR: Opção de Renderização de Data e Hora
+            zh_Hans: 日期时间渲染选项
+          llm_description: How dates, times, and durations should be represented in
+            the output
+          max: null
+          min: null
+          name: date_time_render_option
+          options:
+          - icon: ''
+            label:
+              en_US: SERIAL_NUMBER
+              ja_JP: SERIAL_NUMBER
+              pt_BR: NÚMERO DE SÉRIE
+              zh_Hans: 序列号
+            value: SERIAL_NUMBER
+          - icon: ''
+            label:
+              en_US: FORMATTED_STRING
+              ja_JP: FORMATTED_STRING
+              pt_BR: STRING FORMATADA
+              zh_Hans: 格式化字符串
+            value: FORMATTED_STRING
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The major dimension that results should use
+            ja_JP: The major dimension that results should use
+            pt_BR: A dimensão principal que os resultados devem usar
+            zh_Hans: 结果应使用的主要维度
+          label:
+            en_US: Major Dimension
+            ja_JP: Major Dimension
+            pt_BR: Dimensão Principal
+            zh_Hans: 主要维度
+          llm_description: The major dimension that results should use (ROWS or COLUMNS)
+          max: null
+          min: null
+          name: major_dimension
+          options:
+          - icon: ''
+            label:
+              en_US: ROWS
+              ja_JP: ROWS
+              pt_BR: LINHAS
+              zh_Hans: 行
+            value: ROWS
+          - icon: ''
+            label:
+              en_US: COLUMNS
+              ja_JP: COLUMNS
+              pt_BR: COLUNAS
+              zh_Hans: 列
+            value: COLUMNS
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: How values should be represented in the output
+            ja_JP: How values should be represented in the output
+            pt_BR: Como os valores devem ser representados na saída
+            zh_Hans: 值在输出中的表示方式
+          label:
+            en_US: Value Render Option
+            ja_JP: Value Render Option
+            pt_BR: Opção de Renderização de Valor
+            zh_Hans: 值渲染选项
+          llm_description: How values should be represented in the output
+          max: null
+          min: null
+          name: value_render_option
+          options:
+          - icon: ''
+            label:
+              en_US: FORMATTED_VALUE
+              ja_JP: FORMATTED_VALUE
+              pt_BR: VALOR FORMATADO
+              zh_Hans: 格式化值
+            value: FORMATTED_VALUE
+          - icon: ''
+            label:
+              en_US: FORMULA
+              ja_JP: FORMULA
+              pt_BR: FÓRMULA
+              zh_Hans: 公式
+            value: FORMULA
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          date_time_render_option: ''
+          major_dimension: ''
+          ranges: ''
+          spreadsheet_id: ''
+          value_render_option: ''
+        plugin_id: omluc/google_sheets
+        plugin_unique_identifier: omluc/google_sheets:0.0.2@17f06eaa1d905595e1a76460e7249707a722142353d551cf14aed3d8517c134f
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=YOUR_TENANT_ID&filename=34925a568cd7d4ffd9fd783616ac381ad6abf61462e263bf46fbdf7c254ecaf1.svg
+        provider_id: omluc/google_sheets/google_sheets
+        provider_name: omluc/google_sheets/google_sheets
+        provider_type: builtin
+        selected: false
+        title: 高スコア行数取得
+        tool_configurations:
+          date_time_render_option:
+            type: constant
+            value: FORMATTED_STRING
+          major_dimension:
+            type: constant
+            value: ROWS
+          value_render_option:
+            type: constant
+            value: FORMATTED_VALUE
+        tool_description: Retrieve data from multiple ranges in a Google Sheet
+        tool_label: Batch Get
+        tool_name: batch_get
+        tool_node_version: '2'
+        tool_parameters:
+          ranges:
+            type: mixed
+            value: '["''高スコア回答ログ''!A:A"]'
+          spreadsheet_id:
+            type: mixed
+            value: YOUR_FAQ_SPREADSHEET_ID
+        type: tool
+      height: 167
+      id: '1774100000006'
+      position:
+        x: 2500
+        y: -300
+      positionAbsolute:
+        x: 2500
+        y: -300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 225.48404586620165
+      y: 133.69825482791302
+      zoom: 0.4737082017049599
+  rag_pipeline_variables: []
